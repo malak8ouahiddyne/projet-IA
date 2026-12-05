@@ -1,1 +1,117 @@
+% PARTIE 4 -- branche : consequences-prevention-perspectives
 \chapter{Conséquences, prévention et perspectives}
+
+Les biais et les hallucinations ne sont pas de simples défauts techniques : ils
+ont des effets concrets sur les personnes, les entreprises et la société. Ce
+chapitre présente ces conséquences, les solutions qui permettent de les réduire,
+le cadre réglementaire qui se met en place et les perspectives d'avenir.
+
+\section{Conséquences}
+
+\subsection{Pour les individus}
+Une personne peut voir sa candidature rejetée, son crédit refusé ou son besoin de
+soins sous-estimé à cause d'un système biaisé, souvent sans le savoir et sans
+pouvoir contester la décision. Une hallucination peut conduire un utilisateur à
+prendre une mauvaise décision médicale, juridique ou financière à partir d'une
+information fausse.
+
+\subsection{Pour la société}
+À grande échelle, les biais peuvent \textbf{renforcer les inégalités existantes} :
+un système utilisé par des millions de personnes reproduit la même erreur des
+millions de fois. Les hallucinations, elles, contribuent à la
+\textbf{désinformation}, car des contenus faux mais crédibles peuvent être
+partagés rapidement sur les réseaux sociaux.
+
+\subsection{Pour les entreprises et les institutions}
+Les organisations qui utilisent une IA défaillante s'exposent à des risques
+\textbf{juridiques} (sanctions, condamnations, comme dans les affaires
+\emph{Mata v. Avianca} et Air Canada), \textbf{financiers} (projets abandonnés,
+indemnisations) et de \textbf{réputation}.
+
+\subsection{Pour la confiance dans l'IA}
+Enfin, chaque erreur médiatisée affaiblit la confiance du public envers l'IA. Or
+cette confiance est nécessaire pour que l'IA soit adoptée dans des domaines où
+elle peut être utile, comme la santé ou l'éducation.
+
+\section{Prévention des biais}
+
+Il n'existe pas de solution unique, mais plusieurs bonnes pratiques permettent de
+réduire fortement les biais :
+\begin{itemize}
+  \item \textbf{Améliorer les données} : collecter des données plus diverses et
+        représentatives, rééquilibrer les groupes sous-représentés, vérifier la
+        qualité des annotations.
+  \item \textbf{Documenter} : décrire la provenance, la composition et les limites
+        des jeux de données~\cite{gebru2021datasheets} et des
+        modèles~\cite{mitchell2019modelcards}, afin que les utilisateurs sachent
+        dans quels cas un système est fiable.
+  \item \textbf{Auditer} : mesurer les performances séparément pour chaque groupe,
+        avant et après la mise en service, à l'aide de critères d'équité.
+  \item \textbf{Diversifier les équipes} : des équipes variées repèrent plus
+        facilement les situations à risque.
+  \item \textbf{Garder un humain dans la boucle} : pour les décisions importantes,
+        l'IA doit aider la décision humaine, pas la remplacer.
+  \item \textbf{Permettre la contestation} : toute personne concernée par une
+        décision automatisée doit pouvoir demander une explication et un recours.
+\end{itemize}
+
+\section{Prévention des hallucinations}
+
+Plusieurs méthodes permettent de limiter les hallucinations :
+\begin{itemize}
+  \item \textbf{La génération augmentée par recherche (RAG)} : avant de répondre,
+        le modèle recherche des documents fiables et s'appuie sur eux, ce qui
+        réduit les inventions et permet de citer les sources~\cite{lewis2020rag}.
+  \item \textbf{La citation des sources} : un système qui indique d'où vient chaque
+        information permet à l'utilisateur de vérifier.
+  \item \textbf{Apprendre au modèle à reconnaître ses limites} : un bon modèle doit
+        pouvoir répondre « je ne sais pas » plutôt que d'inventer.
+  \item \textbf{La vérification humaine} : dans les domaines sensibles (santé,
+        droit, finance), toute réponse d'une IA doit être contrôlée par un
+        professionnel.
+  \item \textbf{L'éducation des utilisateurs} : apprendre à formuler des questions
+        précises et à vérifier systématiquement les faits, les chiffres et les
+        références.
+\end{itemize}
+
+\section{Le cadre réglementaire et éthique}
+
+Face à ces risques, les États et les organisations internationales mettent en
+place des règles :
+\begin{itemize}
+  \item en 2021, l'\textbf{UNESCO} a adopté une recommandation sur l'éthique de
+        l'intelligence artificielle, qui insiste sur l'équité, la transparence et
+        la non-discrimination~\cite{unesco2021ethique} ;
+  \item en 2024, l'\textbf{Union européenne} a adopté le règlement sur
+        l'intelligence artificielle (\emph{AI Act}), qui classe les systèmes selon
+        leur niveau de risque et impose des obligations renforcées pour les
+        systèmes à haut risque, comme ceux utilisés pour le recrutement ou
+        l'accès aux services essentiels~\cite{ue2024aiact} ;
+  \item au \textbf{Maroc}, la loi 09-08 relative à la protection des personnes
+        physiques à l'égard du traitement des données à caractère personnel,
+        dont l'application est contrôlée par la CNDP, encadre déjà l'usage des
+        données personnelles qui servent à entraîner et à utiliser les systèmes
+        d'IA~\cite{maroc2009loi0908}.
+\end{itemize}
+
+\section{Perspectives}
+
+Plusieurs pistes laissent penser que ces problèmes peuvent être réduits, même
+s'ils ne disparaîtront probablement jamais complètement :
+\begin{itemize}
+  \item le développement de l'\textbf{IA explicable}, qui cherche à rendre
+        compréhensibles les raisons d'une décision ;
+  \item l'amélioration des \textbf{méthodes d'évaluation}, qui mesurent non
+        seulement la performance moyenne mais aussi l'équité et la fiabilité ;
+  \item des modèles mieux reliés à des \textbf{sources vérifiées} et capables
+        d'exprimer leur niveau de certitude ;
+  \item la création de \textbf{données plus représentatives}, y compris pour les
+        langues et les cultures peu présentes sur Internet, comme l'arabe
+        dialectal et l'amazighe ;
+  \item la \textbf{formation} des citoyens, des étudiants et des professionnels à
+        un usage critique de l'IA.
+\end{itemize}
+
+L'objectif n'est pas d'obtenir une IA parfaite, mais une \textbf{IA de confiance} :
+une IA dont les limites sont connues, dont les décisions peuvent être expliquées
+et contestées, et qui reste sous le contrôle de l'humain.

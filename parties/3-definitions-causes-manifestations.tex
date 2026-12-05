@@ -1,1 +1,138 @@
+% PARTIE 3 -- branche : definitions-causes-manifestations
 \chapter{Définitions, causes et manifestations}
+
+Le chapitre précédent a montré, à travers des exemples, que les biais et les
+hallucinations sont des problèmes bien réels. Ce chapitre en donne des définitions
+plus précises, explique leurs causes techniques et décrit les différentes formes
+sous lesquelles ils se manifestent.
+
+\section{Définitions}
+
+\subsection{Le biais}
+Le mot « biais » a deux sens qu'il est utile de distinguer :
+\begin{itemize}
+  \item au sens \textbf{statistique}, un biais est un écart systématique entre la
+        valeur estimée par un modèle et la valeur réelle ;
+  \item au sens \textbf{social et éthique}, un biais est un traitement injuste ou
+        inégal de certaines personnes ou de certains groupes, notamment en fonction
+        du sexe, de l'origine, de l'âge, de la religion ou du handicap.
+\end{itemize}
+
+En intelligence artificielle, on parle de \textbf{biais algorithmique} lorsqu'un
+système produit de façon répétée des résultats qui désavantagent un groupe par
+rapport à un autre. Pour mesurer ce phénomène, les chercheurs utilisent des
+critères d'\textbf{équité}. Par exemple, la \emph{parité démographique} exige que
+chaque groupe reçoive une décision favorable dans les mêmes proportions, et
+l'\emph{égalité des chances} exige que le taux d'erreur soit le même pour tous les
+groupes. Ces critères ne peuvent généralement pas être satisfaits tous en même
+temps : choisir un critère est donc aussi un choix éthique.
+
+\subsection{L'hallucination}
+Une hallucination est une réponse générée par un modèle d'IA qui est présentée
+comme vraie, qui paraît cohérente, mais qui est fausse, non fondée ou inventée.
+Le terme est surtout utilisé pour les modèles de langage, mais il existe aussi
+des hallucinations dans la génération d'images (par exemple une main avec six
+doigts) ou dans la transcription audio.
+
+\subsection{Comparaison}
+Le tableau~\ref{tab:comparaison} résume les principales différences entre ces
+deux phénomènes.
+
+\begin{table}[h]
+\centering
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|p{3.2cm}|p{5.4cm}|p{5.4cm}|}
+\hline
+ & \textbf{Biais} & \textbf{Hallucination} \\
+\hline
+\textbf{Nature} & Erreur systématique et répétée & Erreur ponctuelle, souvent imprévisible \\
+\hline
+\textbf{Qui est touché ?} & Surtout certains groupes de personnes & Tout utilisateur qui fait confiance à la réponse \\
+\hline
+\textbf{Systèmes concernés} & Tous les systèmes d'apprentissage & Surtout les modèles génératifs \\
+\hline
+\textbf{Cause principale} & Données déséquilibrées et choix de conception & Prédiction du plus probable sans vérification \\
+\hline
+\textbf{Risque principal} & Discrimination, injustice & Désinformation, mauvaises décisions \\
+\hline
+\end{tabular}
+\caption{Comparaison entre biais et hallucination}
+\label{tab:comparaison}
+\end{table}
+
+\section{Causes des biais}
+
+Les causes des biais sont nombreuses et souvent combinées :
+\begin{enumerate}
+  \item \textbf{Des données non représentatives.} Si les données d'entraînement
+        contiennent surtout des exemples d'un même groupe, le modèle sera moins
+        précis pour les autres.
+  \item \textbf{Des étiquettes subjectives.} Les données sont souvent annotées par
+        des humains, qui peuvent introduire leurs propres préjugés, par exemple en
+        jugeant un texte « agressif » selon le dialecte utilisé.
+  \item \textbf{Des variables de substitution.} Une variable apparemment neutre,
+        comme le code postal ou les dépenses passées, peut être fortement liée à
+        une caractéristique sensible.
+  \item \textbf{Un objectif mal choisi.} Optimiser uniquement la précision moyenne
+        favorise le groupe majoritaire.
+  \item \textbf{Un manque d'évaluation.} Si l'on ne mesure pas les performances
+        séparément pour chaque groupe, les inégalités restent invisibles.
+  \item \textbf{Des équipes peu diverses.} Une équipe de conception homogène risque
+        de ne pas penser aux situations qu'elle ne vit pas elle-même.
+\end{enumerate}
+
+\section{Causes des hallucinations}
+
+Les hallucinations s'expliquent principalement par le fonctionnement des modèles
+de langage :
+\begin{enumerate}
+  \item \textbf{Le modèle prédit, il ne vérifie pas.} Il génère la suite de mots la
+        plus probable ; une phrase fausse mais plausible peut donc être choisie.
+  \item \textbf{Des connaissances incomplètes ou figées.} Le modèle ne connaît que
+        ce qu'il a lu pendant son entraînement, jusqu'à une certaine date. Sur un
+        sujet rare ou récent, il « comble les trous ».
+  \item \textbf{Des données d'entraînement erronées.} Internet contient des erreurs,
+        des rumeurs et des contradictions que le modèle peut reproduire.
+  \item \textbf{L'incitation à toujours répondre.} Les modèles sont entraînés à
+        donner des réponses utiles ; ils ont souvent tendance à proposer une
+        réponse plutôt qu'à reconnaître qu'ils ne savent pas.
+  \item \textbf{Des questions ambiguës ou trompeuses.} Une question qui contient
+        une fausse prémisse (« Pourquoi Einstein a-t-il reçu deux prix Nobel ? »)
+        peut amener le modèle à inventer une explication.
+\end{enumerate}
+
+\section{Manifestations}
+
+\subsection{Manifestations des biais}
+Les biais se manifestent de plusieurs façons :
+\begin{itemize}
+  \item des \textbf{performances inégales} selon les groupes, comme en
+        reconnaissance faciale ou vocale, où certains accents sont moins bien
+        reconnus ;
+  \item des \textbf{décisions défavorables} pour certains groupes, en matière
+        d'embauche, de crédit, d'assurance ou de justice ;
+  \item des \textbf{stéréotypes} dans les contenus générés, par exemple lorsqu'un
+        générateur d'images représente presque toujours un « médecin » comme un
+        homme et une « infirmière » comme une femme ;
+  \item une \textbf{invisibilisation} de certaines langues ou cultures, moins
+        présentes dans les données, comme l'amazighe ou la darija par rapport à
+        l'anglais.
+\end{itemize}
+
+\subsection{Manifestations des hallucinations}
+Les hallucinations prennent elles aussi plusieurs formes :
+\begin{itemize}
+  \item des \textbf{faits inexacts} : dates, chiffres, lieux ou noms erronés ;
+  \item des \textbf{sources inventées} : articles, livres, lois ou décisions de
+        justice qui n'existent pas ;
+  \item des \textbf{citations attribuées à tort} à des personnes réelles ;
+  \item du \textbf{code informatique} qui utilise des fonctions ou des
+        bibliothèques inexistantes ;
+  \item des \textbf{raisonnements erronés} présentés avec assurance, notamment en
+        calcul ou en logique.
+\end{itemize}
+
+Un point commun rend ces erreurs dangereuses : elles sont présentées avec le même
+ton assuré que les réponses correctes. L'utilisateur ne peut donc pas les repérer
+sans vérification. Le chapitre suivant examine les conséquences de ces erreurs
+et les moyens de les limiter.

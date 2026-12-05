@@ -1,26 +1,84 @@
-\documentclass[12pt,a4paper]{article}
+% ============================================================
+%  FICHIER PRINCIPAL DU RAPPORT  (ne pas modifier sauf Malak)
+%  Pour obtenir le PDF : ouvrir ce fichier dans TeXstudio + F5
+% ============================================================
+\documentclass[12pt,a4paper]{report}
+
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
+\usepackage{lmodern}
 \usepackage[french]{babel}
+\usepackage[margin=2.5cm]{geometry}
 \usepackage{graphicx}
-\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{shadows,positioning}
+\usepackage{titlesec}
+\usepackage{tocloft}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
 \graphicspath{{images/}}
 
-\title{Projet IA : les biais en intelligence artificielle}
-\author{Malak Ouahiddine \and Collègue 2 \and Collègue 3 \and Collègue 4 \and Collègue 5}
-\date{\today}
+% ---------- Couleurs (bleu de l'école) ----------
+\definecolor{bleuenta}{RGB}{31,78,121}
+\definecolor{bleuclair}{RGB}{91,155,213}
+
+% ---------- Titres des chapitres : "CHAPITRE 1 – TITRE" ----------
+\titleformat{\chapter}[block]
+  {\normalfont\Large\bfseries\color{bleuenta}}
+  {CHAPITRE \thechapter\ --}{0.5em}{\MakeUppercase}
+\titlespacing*{\chapter}{0pt}{0pt}{20pt}
+\titleformat{\section}{\normalfont\large\bfseries\color{bleuenta}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{0.8em}{}
+
+% ---------- Table des matières avec points de suite ----------
+\renewcommand{\cftchapdotsep}{\cftdotsep}
+\renewcommand{\cftchappresnum}{CHAPITRE }
+\setlength{\cftchapnumwidth}{8.8em}
+\renewcommand{\cftchapaftersnum}{\ --}
+
+% ---------- En-tête / pied de page ----------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{bleuenta}ENTA -- Dakhla}
+\fancyhead[R]{\small\color{bleuenta}Biais et hallucinations de l'IA}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+\setlength{\parskip}{6pt}
+\addto\captionsfrench{\renewcommand{\bibname}{Références}\renewcommand{\contentsname}{Table des matières}}
 
 \begin{document}
-\maketitle
-\tableofcontents
-\newpage
 
+% ---------- Page de garde (avec l'illustration IA) ----------
+\input{pages/couverture}
+
+% ---------- Pages d'ouverture ----------
+\pagenumbering{arabic}
+\setcounter{page}{2}
+\input{pages/remerciements}   % page 2
+
+\tableofcontents               % page 3
+\clearpage
+
+\input{pages/resume}           % page 4
+\input{pages/introduction}     % page 5 : Introduction générale
+
+% ---------- Les 5 parties (une par personne / par branche) ----------
 \input{parties/1-introduction-fondements-ia}
 \input{parties/2-origines-types-exemples-biais}
 \input{parties/3-definitions-causes-manifestations}
 \input{parties/4-consequences-prevention-perspectives}
 \input{parties/5-synthese-references}
 
+% ---------- Références communes (fichier references.bib) ----------
+\cleardoublepage
+\phantomsection
+\addcontentsline{toc}{chapter}{Références}
+\nocite{*}
 \bibliographystyle{plain}
-\bibliography{references}
+\bibliography{references,references-partie2}
+
 \end{document}

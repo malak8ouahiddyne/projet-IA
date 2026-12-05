@@ -1,7 +1,11 @@
+% ============================================================
+%  PAGE DE GARDE  -- modifier ici : noms, encadrant, date
+% ============================================================
 \begin{titlepage}
 \centering
 
-\IfFileExists{images/logo-ecole.png}{\includegraphics[width=0.9\textwidth]{logo-ecole.png}}{}
+% Logo de l'école
+\includegraphics[width=0.9\textwidth]{logo-ecole.png}
 
 \vspace{0.6cm}
 {\Large\bfseries Rapport de soutenance\par}
@@ -18,13 +22,18 @@
 
 \vspace{0.6cm}
 
+% ---------- Illustration IA (dessinée en LaTeX avec TikZ) ----------
 \begin{tikzpicture}[
     neurone/.style={circle, fill=bleuclair, draw=bleuenta, line width=0.8pt, minimum size=4.5mm, inner sep=0pt},
     lien/.style={bleuenta!45, line width=0.5pt},
     piste/.style={bleuenta, line width=1pt}]
+
+  % --- Réseau de neurones à gauche ---
   \foreach \y [count=\i] in {1.2,0.4,-0.4,-1.2} \node[neurone] (a\i) at (-5.2,\y) {};
   \foreach \y [count=\i] in {1.6,0.8,0,-0.8,-1.6} \node[neurone] (b\i) at (-3.9,\y) {};
   \foreach \i in {1,...,4} \foreach \j in {1,...,5} \draw[lien] (a\i) -- (b\j);
+
+  % --- Puce "IA" au centre ---
   \foreach \k in {-1.05,-0.35,0.35,1.05} {
     \draw[piste] (\k,1.4) -- (\k,1.9); \fill[bleuenta] (\k,1.9) circle (2.2pt);
     \draw[piste] (\k,-1.4) -- (\k,-1.9); \fill[bleuenta] (\k,-1.9) circle (2.2pt);
@@ -35,20 +44,28 @@
        (-1.4,-1.4) rectangle (1.4,1.4);
   \draw[rounded corners=4pt, draw=white, line width=0.8pt] (-1.1,-1.1) rectangle (1.1,1.1);
   \node[white, font=\fontsize{30}{30}\selectfont\bfseries] at (0,0) {IA};
+
+  % liaisons réseau -> puce
   \foreach \j in {1,...,5} \draw[lien, line width=0.7pt] (b\j) -- (-1.9,{0.7-0.35*(\j-1)});
+
+  % --- Balance déséquilibrée à droite (symbole du biais) ---
   \begin{scope}[shift={(4.6,0)}]
     \fill[bleuenta] (-0.7,-1.8) rectangle (0.7,-1.6);
     \draw[bleuenta, line width=2pt] (0,-1.6) -- (0,1.0);
     \fill[bleuenta] (0,1.05) circle (3pt);
     \begin{scope}[rotate around={-14:(0,1.05)}]
       \draw[bleuenta, line width=1.8pt] (-1.5,1.05) -- (1.5,1.05);
+      % plateau gauche
       \draw[bleuenta] (-1.5,1.05) -- (-1.9,0.1) (-1.5,1.05) -- (-1.1,0.1);
+      % plateau droit
       \draw[bleuenta] (1.5,1.05) -- (1.1,0.1) (1.5,1.05) -- (1.9,0.1);
     \end{scope}
+    % plateaux (restent horizontaux)
     \pgfmathsetmacro{\yl}{0.1+1.5*sin(14)}
     \pgfmathsetmacro{\yr}{0.1-1.5*sin(14)}
     \draw[bleuenta, fill=bleuclair!40, line width=1pt] (-1.85,\yl) arc (180:360:0.4 and 0.18) -- cycle;
     \draw[bleuenta, fill=bleuclair!40, line width=1pt] (1.05,\yr) arc (180:360:0.4 and 0.18) -- cycle;
+    % données sur le plateau le plus lourd
     \foreach \dx in {1.25,1.45,1.65} \fill[bleuclair] (\dx,{\yr+0.12}) circle (2.5pt);
     \fill[orange!80!red] (-1.45,{\yl+0.12}) circle (2.5pt);
   \end{scope}
@@ -56,6 +73,7 @@
 
 \vfill
 
+% ---------- Informations ----------
 \begin{flushleft}
 \large
 \begin{tabular}{@{}p{0.5\textwidth}p{0.45\textwidth}@{}}

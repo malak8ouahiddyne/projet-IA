@@ -1,1 +1,192 @@
+% PARTIE 2 -- branche : origines-types-exemples-biais  (Malak Ouahiddyne)
 \chapter{Origines, types et exemples de biais}
+
+Un système d'intelligence artificielle n'est pas neutre par nature. Il apprend
+à partir de données produites par des humains, il est conçu par des équipes qui
+font des choix techniques, puis il est utilisé dans un contexte social précis.
+À chacune de ces étapes, des déséquilibres peuvent s'introduire et se traduire
+par des résultats injustes ou erronés. Ce chapitre présente d'abord les origines
+de ces biais, puis leurs principaux types, avant d'illustrer le propos par des
+exemples réels de biais et d'hallucinations.
+
+\section{Origines des biais}
+
+Les biais d'un système d'IA peuvent apparaître tout au long de son cycle de vie,
+de la collecte des données jusqu'à son utilisation. La figure~\ref{fig:cycle}
+résume les quatre grandes étapes où ils peuvent naître.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[
+    etape/.style={rectangle, rounded corners=5pt, draw=bleuenta, line width=1pt,
+                  fill=bleuclair!20, minimum width=2.9cm, minimum height=1.2cm,
+                  align=center, font=\small\bfseries},
+    fleche/.style={->, >=stealth, line width=1.2pt, bleuenta}]
+  \node[etape] (d) at (0,0)    {Données\\d'entraînement};
+  \node[etape] (c) at (3.7,0)  {Conception\\du modèle};
+  \node[etape] (e) at (7.4,0)  {Entraînement};
+  \node[etape] (u) at (11.1,0) {Utilisation\\et décisions};
+  \draw[fleche] (d) -- (c);
+  \draw[fleche] (c) -- (e);
+  \draw[fleche] (e) -- (u);
+  \draw[fleche, dashed] (u.south) -- ++(0,-0.7) -| node[pos=0.25, below, font=\footnotesize\itshape, text=black]
+       {boucle de rétroaction : les décisions produisent de nouvelles données} (d.south);
+\end{tikzpicture}
+\caption{Les étapes du cycle de vie d'un système d'IA où des biais peuvent apparaître}
+\label{fig:cycle}
+\end{figure}
+
+\subsection{Les données d'entraînement}
+Les données sont la première et la plus fréquente source de biais. Un modèle
+d'apprentissage automatique apprend les régularités présentes dans ses exemples :
+si ces exemples sont incomplets ou déséquilibrés, le modèle le sera aussi. C'est
+le cas lorsqu'un groupe de personnes est \textbf{sous-représenté} (peu d'images de
+visages à la peau foncée, peu de textes dans certaines langues), ou lorsque les
+données \textbf{reflètent des inégalités passées} (des décisions d'embauche ou de
+crédit qui favorisaient déjà un groupe). Le modèle ne fait alors que reproduire
+le passé, et peut même l'amplifier.
+
+\subsection{Les choix de conception}
+Les concepteurs prennent de nombreuses décisions : quelles variables utiliser,
+quel objectif optimiser, comment étiqueter les données. Un choix qui paraît
+raisonnable peut introduire un biais. Par exemple, utiliser une variable comme
+le code postal peut indirectement réintroduire l'origine sociale ou ethnique,
+même si cette information a été retirée. De même, mesurer un besoin réel à
+travers un indicateur approximatif (une \textbf{variable de substitution})
+peut fausser complètement les résultats, comme le montre l'exemple médical
+présenté plus loin.
+
+\subsection{L'entraînement du modèle}
+Pendant l'entraînement, le modèle cherche à réduire son erreur \emph{moyenne}
+sur l'ensemble des données. Il peut donc être très performant pour le groupe
+majoritaire et beaucoup moins pour les groupes minoritaires, sans que la
+performance globale ne le révèle. Un taux de réussite de 95\,\% peut cacher
+un taux d'erreur très élevé pour une partie de la population.
+
+\subsection{L'utilisation et la boucle de rétroaction}
+Enfin, un biais peut naître ou se renforcer après le déploiement. Un système
+utilisé dans un contexte différent de celui pour lequel il a été conçu peut
+donner de mauvais résultats. De plus, les décisions prises par l'IA produisent
+de nouvelles données qui servent ensuite à la réentraîner : c'est la
+\textbf{boucle de rétroaction}. Si un système envoie davantage de contrôles dans
+un quartier, il y détectera davantage d'infractions, ce qui « confirmera » son
+choix initial.
+
+\section{Types de biais}
+
+Les chercheurs distinguent plusieurs types de biais selon leur origine. Le
+tableau~\ref{tab:types} présente les plus importants.
+
+\begin{table}[h]
+\centering
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|p{3.6cm}|p{10.6cm}|}
+\hline
+\textbf{Type de biais} & \textbf{Description} \\
+\hline
+Biais de représentation & Certains groupes sont absents ou trop peu présents
+dans les données d'entraînement. \\
+\hline
+Biais historique & Les données reflètent des inégalités ou des discriminations
+qui existaient dans la société. \\
+\hline
+Biais de mesure & La variable utilisée mesure mal ce que l'on veut réellement
+prédire (variable de substitution). \\
+\hline
+Biais algorithmique & Le modèle ou son objectif d'optimisation favorise le groupe
+majoritaire. \\
+\hline
+Biais de confirmation & Les concepteurs retiennent les résultats qui confirment
+leurs idées préalables. \\
+\hline
+Biais d'automatisation & Les utilisateurs font trop confiance à la machine et
+ne vérifient plus ses résultats. \\
+\hline
+\end{tabular}
+\caption{Principaux types de biais en intelligence artificielle}
+\label{tab:types}
+\end{table}
+
+Ces biais se combinent souvent. Un biais historique dans les données peut ainsi
+être renforcé par un biais algorithmique pendant l'entraînement, puis rendu plus
+dangereux par le biais d'automatisation des utilisateurs, qui appliquent les
+décisions sans les remettre en question.
+
+Les \textbf{hallucinations} relèvent d'un mécanisme proche mais distinct. Un
+modèle de langage génère le texte le plus probable compte tenu de ce qu'il a
+appris, sans vérifier si l'information est vraie. On distingue généralement les
+hallucinations \textbf{intrinsèques}, qui contredisent la source fournie au
+modèle, et les hallucinations \textbf{extrinsèques}, qui ajoutent des informations
+impossibles à vérifier ou inventées~\cite{ji2023survey}.
+
+\section{Exemples concrets de biais}
+
+\subsection{La reconnaissance faciale}
+L'étude \emph{Gender Shades} a évalué trois systèmes commerciaux de classification
+du genre à partir de photos de visages. Le taux d'erreur était inférieur à 1\,\%
+pour les hommes à la peau claire, mais atteignait près de 35\,\% pour les femmes
+à la peau foncée~\cite{buolamwini2018gender}. La cause principale : des bases
+d'images d'entraînement composées en majorité de visages d'hommes à la peau claire.
+C'est un exemple typique de \textbf{biais de représentation}.
+
+\subsection{Le recrutement automatisé}
+Amazon a développé un outil expérimental chargé de noter les CV des candidats.
+Entraîné sur les candidatures reçues pendant une dizaine d'années, majoritairement
+masculines dans le secteur technique, le système a appris à pénaliser les CV
+contenant des termes associés aux femmes. L'entreprise a fini par abandonner le
+projet~\cite{dastin2018amazon}. Il s'agit ici d'un \textbf{biais historique}.
+
+\subsection{La justice pénale}
+Aux États-Unis, le logiciel COMPAS est utilisé pour estimer le risque de récidive
+de personnes poursuivies en justice. Une enquête du média ProPublica a montré que
+les prévenus noirs qui n'avaient pas récidivé étaient presque deux fois plus
+souvent classés « à haut risque » que les prévenus blancs dans la même
+situation~\cite{angwin2016machine}. Une erreur de ce type peut influencer des
+décisions de liberté ou de détention.
+
+\subsection{La santé}
+Un algorithme largement utilisé dans les hôpitaux américains servait à repérer
+les patients ayant besoin d'un suivi médical renforcé. Il utilisait les
+\emph{dépenses de santé passées} comme indicateur des besoins. Or, à état de santé
+égal, moins d'argent avait été dépensé pour les patients noirs, notamment à cause
+d'un accès inégal aux soins. Résultat : l'algorithme sous-estimait leurs
+besoins~\cite{obermeyer2019dissecting}. C'est un exemple clair de \textbf{biais de mesure}.
+
+\subsection{Le langage}
+Les représentations de mots apprises à partir de grands corpus de textes reproduisent
+les stéréotypes présents dans ces textes. Des chercheurs ont montré qu'un tel modèle
+associait par exemple « homme » à « programmeur » et « femme » à « femme au
+foyer »~\cite{bolukbasi2016man}. Ces associations se retrouvent ensuite dans les
+applications qui utilisent ces modèles, comme la traduction ou la recherche.
+
+\section{Exemples d'hallucinations}
+
+\subsection{De fausses jurisprudences devant un tribunal}
+En 2023, dans l'affaire \emph{Mata v. Avianca} à New York, des avocats ont déposé
+un mémoire citant plusieurs décisions de justice qui n'existaient pas : elles
+avaient été inventées par un assistant conversationnel. Le tribunal les a
+sanctionnés pour ne pas avoir vérifié leurs sources~\cite{mata2023avianca}.
+
+\subsection{Un chatbot qui invente une règle}
+Au Canada, le chatbot du site d'Air Canada a indiqué à un client qu'il pouvait
+demander après coup un tarif réduit pour un voyage lié à un décès dans sa famille,
+ce qui ne correspondait pas à la politique réelle de la compagnie. Le tribunal
+saisi a jugé la compagnie responsable des informations données par son chatbot et
+l'a condamnée à indemniser le client~\cite{moffatt2024aircanada}.
+
+\subsection{Des références inventées}
+Un phénomène très fréquent est l'invention de sources : un modèle de langage peut
+produire une bibliographie avec des titres d'articles, des auteurs et des années
+parfaitement vraisemblables, mais qui n'existent pas. Pour un étudiant ou un
+chercheur, c'est un risque important : chaque référence fournie par une IA doit
+être vérifiée.
+
+\section{Bilan du chapitre}
+
+Les biais ne viennent pas d'une volonté de discriminer, mais de données
+déséquilibrées, de choix de conception et de l'usage qui est fait des systèmes.
+Ils touchent des domaines sensibles comme l'emploi, la justice, la santé et
+l'information. Les hallucinations, de leur côté, montrent qu'un texte bien écrit
+et convaincant n'est pas forcément vrai. Dans les deux cas, la vigilance humaine
+reste indispensable. Le chapitre suivant précise les définitions, les causes et
+les manifestations de ces phénomènes.

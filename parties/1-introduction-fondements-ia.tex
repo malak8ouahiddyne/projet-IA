@@ -1,1 +1,136 @@
+% PARTIE 1 -- branche : introduction-fondements-ia
 \chapter{Fondements de l'intelligence artificielle}
+
+Avant d'étudier les biais et les hallucinations, il est nécessaire de comprendre
+ce qu'est l'intelligence artificielle et comment fonctionnent les systèmes
+actuels. Ce chapitre présente une définition de l'IA, un bref historique, les
+principes de l'apprentissage automatique et des réseaux de neurones, puis le
+fonctionnement des grands modèles de langage.
+
+\section{Définition de l'intelligence artificielle}
+
+L'intelligence artificielle désigne l'ensemble des techniques qui permettent à
+une machine de réaliser des tâches qui demandent habituellement l'intelligence
+humaine : reconnaître une image, comprendre une phrase, traduire un texte,
+prendre une décision ou résoudre un problème.
+
+On distingue généralement deux approches :
+\begin{itemize}
+  \item l'\textbf{IA symbolique}, dans laquelle des experts écrivent eux-mêmes des
+        règles logiques (« si \dots{} alors \dots{} ») que la machine applique ;
+  \item l'\textbf{IA par apprentissage}, dans laquelle la machine découvre
+        elle-même les règles à partir d'un grand nombre d'exemples.
+\end{itemize}
+
+La quasi-totalité des systèmes actuels, comme la reconnaissance faciale, les
+assistants vocaux ou les assistants conversationnels, appartiennent à la seconde
+catégorie. C'est précisément parce qu'ils apprennent à partir de données qu'ils
+peuvent hériter de leurs défauts.
+
+\section{Bref historique}
+
+L'histoire de l'IA est marquée par des périodes d'enthousiasme et de déception :
+\begin{itemize}
+  \item \textbf{1950} : Alan Turing publie un article dans lequel il se demande si
+        une machine peut penser et propose un test, devenu célèbre sous le nom de
+        \emph{test de Turing}.
+  \item \textbf{1956} : la conférence de Dartmouth, aux États-Unis, donne naissance
+        à l'expression « intelligence artificielle ».
+  \item \textbf{Années 1970 et 1980} : les résultats sont inférieurs aux promesses ;
+        les financements diminuent. On parle des « hivers de l'IA ».
+  \item \textbf{2012} : un réseau de neurones profond remporte avec une large avance
+        le concours de reconnaissance d'images ImageNet. C'est le début de l'essor
+        de l'\emph{apprentissage profond}.
+  \item \textbf{2017} : des chercheurs de Google présentent l'architecture
+        \emph{Transformer}, à la base des modèles de langage modernes.
+  \item \textbf{2022} : le lancement de ChatGPT fait découvrir au grand public les
+        assistants conversationnels fondés sur de grands modèles de langage.
+\end{itemize}
+
+\section{L'apprentissage automatique}
+
+L'apprentissage automatique (\emph{machine learning}) est la branche de l'IA dans
+laquelle un programme améliore ses performances à partir de données, sans être
+explicitement programmé pour chaque cas. La figure~\ref{fig:ia-ml-dl} montre la
+relation entre IA, apprentissage automatique et apprentissage profond.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+  \draw[fill=bleuclair!15, draw=bleuenta, line width=1pt] (0,0) ellipse (6cm and 2.6cm);
+  \draw[fill=bleuclair!35, draw=bleuenta, line width=1pt] (1.2,-0.3) ellipse (4.2cm and 1.9cm);
+  \draw[fill=bleuenta!80, draw=bleuenta, line width=1pt] (2.4,-0.6) ellipse (2.4cm and 1.1cm);
+  \node[font=\bfseries, text=bleuenta] at (-4.1,0.4) {Intelligence};
+  \node[font=\bfseries, text=bleuenta] at (-4.1,-0.1) {artificielle};
+  \node[font=\bfseries, text=bleuenta] at (-1.2,0.5) {Apprentissage};
+  \node[font=\bfseries, text=bleuenta] at (-1.2,0.0) {automatique};
+  \node[font=\bfseries, text=white] at (2.4,-0.35) {Apprentissage};
+  \node[font=\bfseries, text=white] at (2.4,-0.85) {profond};
+\end{tikzpicture}
+\caption{L'apprentissage profond est une partie de l'apprentissage automatique,
+lui-même une partie de l'intelligence artificielle}
+\label{fig:ia-ml-dl}
+\end{figure}
+
+On distingue trois grands types d'apprentissage :
+\begin{itemize}
+  \item \textbf{l'apprentissage supervisé} : la machine reçoit des exemples déjà
+        étiquetés (par exemple des photos accompagnées du mot « chat » ou « chien »)
+        et apprend à prédire l'étiquette de nouveaux exemples ;
+  \item \textbf{l'apprentissage non supervisé} : les données ne sont pas étiquetées ;
+        la machine cherche elle-même des groupes ou des structures ;
+  \item \textbf{l'apprentissage par renforcement} : la machine apprend par essais
+        et erreurs, en recevant des récompenses ou des pénalités selon ses actions.
+\end{itemize}
+
+Dans tous les cas, le principe est le même : le modèle ajuste ses paramètres
+pour reproduire au mieux ce qu'il observe dans les données. Il ne comprend pas
+le monde comme un humain ; il apprend des \textbf{corrélations statistiques}.
+
+\section{Les réseaux de neurones et l'apprentissage profond}
+
+Un réseau de neurones artificiels est un modèle mathématique inspiré, de très
+loin, du cerveau. Il est composé de couches de « neurones » reliés entre eux :
+une couche d'entrée reçoit les données, des couches cachées les transforment et
+une couche de sortie donne le résultat. Chaque connexion possède un poids, et
+l'entraînement consiste à ajuster ces poids, souvent plusieurs millions ou
+milliards, afin de réduire les erreurs du modèle.
+
+On parle d'\textbf{apprentissage profond} (\emph{deep learning}) lorsque le réseau
+contient de nombreuses couches. Ces modèles sont très performants pour traiter
+des images, des sons et du texte, mais ils ont deux caractéristiques importantes
+pour notre sujet : ils ont besoin d'énormes quantités de données, et leur
+fonctionnement interne est difficile à expliquer. On les qualifie souvent de
+« boîtes noires ».
+
+\section{Les grands modèles de langage}
+
+Les grands modèles de langage (\emph{Large Language Models}, LLM), qui font
+fonctionner les assistants conversationnels, sont des réseaux de neurones
+entraînés sur d'immenses quantités de textes issus d'Internet, de livres et
+d'autres sources. Leur fonctionnement repose sur une tâche simple : \textbf{prédire
+le mot suivant} (plus précisément le fragment de mot suivant, appelé \emph{token})
+à partir des mots précédents.
+
+Leur construction se déroule généralement en deux temps :
+\begin{enumerate}
+  \item le \textbf{pré-entraînement}, au cours duquel le modèle apprend la langue
+        et une grande quantité de connaissances en lisant des milliards de phrases ;
+  \item l'\textbf{ajustement}, au cours duquel il est entraîné à suivre des
+        instructions et à répondre de façon utile, notamment grâce aux évaluations
+        de personnes humaines.
+\end{enumerate}
+
+Cette méthode explique à la fois leur force et leurs faiblesses. Ils produisent
+des textes fluides et pertinents, mais ils reproduisent les stéréotypes présents
+dans les textes qu'ils ont lus, et ils peuvent générer une réponse qui « sonne
+juste » sans qu'elle soit vraie : c'est l'origine des hallucinations.
+
+\section{Le rôle central des données}
+
+Qu'il s'agisse d'un classifieur d'images ou d'un modèle de langage, la qualité
+d'un système d'IA dépend directement de la qualité de ses données. On résume
+souvent cette idée par l'expression anglaise \emph{« garbage in, garbage out »} :
+des données incomplètes, déséquilibrées ou erronées produisent des résultats
+incomplets, déséquilibrés ou erronés. Cette dépendance aux données est le point
+de départ des biais et des hallucinations étudiés dans les chapitres suivants.
