@@ -1,0 +1,6 @@
+\babel@toc {french}{}\relax 
+\contentsline {section}{\numberline {1}Introduction générale et fondements de l'IA}{2}{section.1}%
+\contentsline {section}{\numberline {2}Origines, types et exemples de biais}{2}{section.2}%
+\contentsline {section}{\numberline {3}Définitions, causes et manifestations}{2}{section.3}%
+\contentsline {section}{\numberline {4}Conséquences, prévention et perspectives}{2}{section.4}%
+\contentsline {section}{\numberline {5}Synthèse finale}{2}{section.5}%
