@@ -1,0 +1,1030 @@
+% RAPPORT COMPLET EN UN SEUL FICHIER -- ouvrir dans TeXstudio et appuyer sur F5
+% (mettre logo-ecole.png dans le même dossier pour afficher le logo)
+% ============================================================
+%  FICHIER PRINCIPAL DU RAPPORT  (ne pas modifier sauf Malak)
+%  Pour obtenir le PDF : ouvrir ce fichier dans TeXstudio + F5
+% ============================================================
+\documentclass[12pt,a4paper]{report}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{shadows,positioning}
+\usepackage{titlesec}
+\usepackage{tocloft}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{images/}}
+
+% ---------- Couleurs (bleu de l'école) ----------
+\definecolor{bleuenta}{RGB}{31,78,121}
+\definecolor{bleuclair}{RGB}{91,155,213}
+
+% ---------- Titres des chapitres : "CHAPITRE 1 – TITRE" ----------
+\titleformat{\chapter}[block]
+  {\normalfont\Large\bfseries\color{bleuenta}}
+  {CHAPITRE \thechapter\ --}{0.5em}{\MakeUppercase}
+\titlespacing*{\chapter}{0pt}{0pt}{20pt}
+\titleformat{\section}{\normalfont\large\bfseries\color{bleuenta}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{0.8em}{}
+
+% ---------- Table des matières avec points de suite ----------
+\renewcommand{\cftchapdotsep}{\cftdotsep}
+\renewcommand{\cftchappresnum}{CHAPITRE }
+\setlength{\cftchapnumwidth}{8.8em}
+\renewcommand{\cftchapaftersnum}{\ --}
+
+% ---------- En-tête / pied de page ----------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{bleuenta}ENTA -- Dakhla}
+\fancyhead[R]{\small\color{bleuenta}Biais et hallucinations de l'IA}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+\setlength{\parskip}{6pt}
+\addto\captionsfrench{\renewcommand{\tablename}{Tableau}\renewcommand{\bibname}{Références}\renewcommand{\contentsname}{Table des matières}}
+
+\begin{document}
+
+% ---------- Page de garde (avec l'illustration IA) ----------
+% ============================================================
+%  PAGE DE GARDE  -- modifier ici : noms, encadrant, date
+% ============================================================
+\begin{titlepage}
+\centering
+
+% Logo de l'école
+\IfFileExists{logo-ecole.png}{\includegraphics[width=0.9\textwidth]{logo-ecole.png}}{\IfFileExists{images/logo-ecole.png}{\includegraphics[width=0.9\textwidth]{images/logo-ecole.png}}{}}
+
+\vspace{0.6cm}
+{\Large\bfseries Rapport de soutenance\par}
+\vspace{0.4cm}
+{\large\bfseries Thème\par}
+\vspace{0.3cm}
+{\color{bleuenta}\rule{\textwidth}{1.2pt}\par}
+\vspace{0.3cm}
+{\LARGE\bfseries\color{bleuenta} BIAIS ET HALLUCINATIONS\\[4pt] DE L'INTELLIGENCE ARTIFICIELLE\par}
+\vspace{0.2cm}
+{\large\itshape Origines, manifestations, conséquences et prévention\par}
+\vspace{0.3cm}
+{\color{bleuenta}\rule{\textwidth}{1.2pt}\par}
+
+\vspace{0.6cm}
+
+% ---------- Illustration IA (dessinée en LaTeX avec TikZ) ----------
+% Illustration IA : fichier illustration-ia.png (dans le même dossier)
+\IfFileExists{illustration-ia.png}{\includegraphics[width=0.95\textwidth]{illustration-ia.png}}{%
+\begin{tikzpicture}[
+    neurone/.style={circle, fill=bleuclair, draw=bleuenta, line width=0.8pt, minimum size=4.5mm, inner sep=0pt},
+    lien/.style={bleuenta!45, line width=0.5pt},
+    piste/.style={bleuenta, line width=1pt}]
+
+  % --- Réseau de neurones à gauche ---
+  \foreach \y [count=\i] in {1.2,0.4,-0.4,-1.2} \node[neurone] (a\i) at (-5.2,\y) {};
+  \foreach \y [count=\i] in {1.6,0.8,0,-0.8,-1.6} \node[neurone] (b\i) at (-3.9,\y) {};
+  \foreach \i in {1,...,4} \foreach \j in {1,...,5} \draw[lien] (a\i) -- (b\j);
+
+  % --- Puce "IA" au centre ---
+  \foreach \k in {-1.05,-0.35,0.35,1.05} {
+    \draw[piste] (\k,1.4) -- (\k,1.9); \fill[bleuenta] (\k,1.9) circle (2.2pt);
+    \draw[piste] (\k,-1.4) -- (\k,-1.9); \fill[bleuenta] (\k,-1.9) circle (2.2pt);
+    \draw[piste] (1.4,\k) -- (1.9,\k); \fill[bleuenta] (1.9,\k) circle (2.2pt);
+    \draw[piste] (-1.4,\k) -- (-1.9,\k); \fill[bleuenta] (-1.9,\k) circle (2.2pt);
+  }
+  \draw[rounded corners=6pt, fill=bleuenta, draw=bleuenta!70!black, line width=1.2pt, drop shadow]
+       (-1.4,-1.4) rectangle (1.4,1.4);
+  \draw[rounded corners=4pt, draw=white, line width=0.8pt] (-1.1,-1.1) rectangle (1.1,1.1);
+  \node[white, font=\fontsize{30}{30}\selectfont\bfseries] at (0,0) {IA};
+
+  % liaisons réseau -> puce
+  \foreach \j in {1,...,5} \draw[lien, line width=0.7pt] (b\j) -- (-1.9,{0.7-0.35*(\j-1)});
+
+  % --- Balance déséquilibrée à droite (symbole du biais) ---
+  \begin{scope}[shift={(4.6,0)}]
+    \fill[bleuenta] (-0.7,-1.8) rectangle (0.7,-1.6);
+    \draw[bleuenta, line width=2pt] (0,-1.6) -- (0,1.0);
+    \fill[bleuenta] (0,1.05) circle (3pt);
+    \begin{scope}[rotate around={-14:(0,1.05)}]
+      \draw[bleuenta, line width=1.8pt] (-1.5,1.05) -- (1.5,1.05);
+      % plateau gauche
+      \draw[bleuenta] (-1.5,1.05) -- (-1.9,0.1) (-1.5,1.05) -- (-1.1,0.1);
+      % plateau droit
+      \draw[bleuenta] (1.5,1.05) -- (1.1,0.1) (1.5,1.05) -- (1.9,0.1);
+    \end{scope}
+    % plateaux (restent horizontaux)
+    \pgfmathsetmacro{\yl}{0.1+1.5*sin(14)}
+    \pgfmathsetmacro{\yr}{0.1-1.5*sin(14)}
+    \draw[bleuenta, fill=bleuclair!40, line width=1pt] (-1.85,\yl) arc (180:360:0.4 and 0.18) -- cycle;
+    \draw[bleuenta, fill=bleuclair!40, line width=1pt] (1.05,\yr) arc (180:360:0.4 and 0.18) -- cycle;
+    % données sur le plateau le plus lourd
+    \foreach \dx in {1.25,1.45,1.65} \fill[bleuclair] (\dx,{\yr+0.12}) circle (2.5pt);
+    \fill[orange!80!red] (-1.45,{\yl+0.12}) circle (2.5pt);
+  \end{scope}
+\end{tikzpicture}}
+
+\vfill
+
+% ---------- Informations ----------
+\begin{flushleft}
+\large
+\begin{tabular}{@{}p{0.5\textwidth}p{0.45\textwidth}@{}}
+\textbf{Présenté par :} & \textbf{Encadré par :}\\[2pt]
+Malak Ouahiddyne & Pr A. JIBOUNI\\
+Fatima Ezzahra Boumhaout & \\
+Aicha Ahmamouch & \textbf{École :} ENTA -- Dakhla\\
+Btissam Bouzzine & \textbf{Date :} 10/12/2026\\
+\end{tabular}
+\end{flushleft}
+
+\end{titlepage}
+
+
+% ---------- Pages d'ouverture ----------
+\pagenumbering{arabic}
+\setcounter{page}{2}
+% ============================================================
+%  REMERCIEMENTS  (page 2)
+% ============================================================
+\chapter*{Remerciements}
+\addcontentsline{toc}{chapter}{Remerciements}
+
+Au terme de ce semestre, nous tenons à exprimer nos sincères remerciements à
+notre professeur, \textbf{Pr A. JIBOUNI}, pour son encadrement, sa disponibilité
+et la qualité de son enseignement. Ses explications claires, sa patience et les
+efforts qu'il a fournis tout au long du semestre nous ont permis de progresser
+et de mener ce travail à son terme dans de bonnes conditions.
+
+Ce semestre a été pour nous l'occasion d'acquérir des connaissances et des
+compétences essentielles pour notre formation. Nous avons notamment appris à :
+\begin{itemize}
+  \item maîtriser \textbf{Git Bash} et les commandes de base de \textbf{Git}
+        (création de dépôts, branches, commits, fusions) ;
+  \item utiliser \textbf{GitHub} pour héberger un projet et travailler en équipe,
+        chaque membre développant sa partie sur sa propre branche ;
+  \item installer et utiliser \textbf{MiKTeX} pour compiler nos documents ;
+  \item rédiger un rapport structuré avec \textbf{\LaTeX} ;
+  \item concevoir une présentation de soutenance avec \textbf{Beamer}.
+\end{itemize}
+
+Ces outils, que nous ne connaissions pas ou peu au début du semestre, nous ont
+appris à organiser un travail collectif de manière rigoureuse et professionnelle.
+
+Nous remercions également l'\textbf{École Nationale des Technologies Avancées de
+Dakhla (ENTA)} pour la qualité de l'encadrement et les moyens mis à notre
+disposition, ainsi que toutes les personnes qui nous ont aidés et encouragés,
+directement ou indirectement, durant la réalisation de ce projet.
+\clearpage
+   % page 2
+
+\tableofcontents               % page 3
+\clearpage
+
+% ============================================================
+%  RÉSUMÉ  (page 4)
+% ============================================================
+\chapter*{Résumé}
+\addcontentsline{toc}{chapter}{Résumé}
+
+Ce rapport étudie deux limites majeures des systèmes d'intelligence artificielle :
+les \textbf{biais} et les \textbf{hallucinations}. Les biais désignent des erreurs
+systématiques qui conduisent un système à produire des résultats injustes ou
+déséquilibrés envers certains groupes ou certaines situations. Les hallucinations
+correspondent à des réponses générées par un modèle, notamment un modèle de langage,
+qui paraissent plausibles mais qui sont fausses ou inventées.
+
+Après une présentation des fondements de l'IA, le rapport décrit les origines,
+les types et des exemples concrets de biais. Il précise ensuite leurs définitions,
+leurs causes et leurs manifestations, puis analyse leurs conséquences, les moyens
+de les prévenir et les perspectives d'évolution. Une synthèse finale rassemble les
+principaux enseignements de cette étude.
+
+Ce travail a été réalisé en équipe à l'aide de Git, GitHub et \LaTeX{}, chaque
+membre ayant rédigé sa partie sur une branche dédiée avant la fusion finale.
+
+\medskip
+\noindent\textbf{Mots-clés :} intelligence artificielle, biais algorithmique,
+hallucination, modèles de langage, données d'entraînement, équité, éthique.
+\clearpage
+           % page 4
+% ============================================================
+%  INTRODUCTION GÉNÉRALE  (page 5)
+% ============================================================
+\chapter*{Introduction générale}
+\addcontentsline{toc}{chapter}{Introduction générale}
+
+L'intelligence artificielle (IA) occupe aujourd'hui une place centrale dans
+notre quotidien. Elle recommande des vidéos et des produits, traduit des textes,
+reconnaît des visages, aide au diagnostic médical, trie des candidatures et,
+depuis l'arrivée des assistants conversationnels, rédige des textes et répond
+à nos questions. Cette diffusion rapide repose sur une idée simple : à partir
+d'une grande quantité de données, un système apprend à reconnaître des régularités
+et à prendre des décisions ou à produire des contenus sans être programmé
+explicitement pour chaque situation.
+
+Cependant, cette capacité d'apprentissage a une contrepartie. Un système d'IA
+n'est jamais plus fiable que les données dont il apprend et que les choix faits
+par ceux qui le conçoivent. Deux problèmes, de nature différente mais souvent
+liés, illustrent particulièrement ces limites : les \textbf{biais} et les
+\textbf{hallucinations}.
+
+Un \textbf{biais} en IA est une erreur systématique qui conduit un système à
+traiter de façon inégale certaines personnes, certains groupes ou certaines
+situations. Il apparaît le plus souvent lorsque les données d'entraînement ne
+représentent pas correctement la réalité : un groupe y est sous-représenté, ou
+les données reflètent des discriminations passées. Plusieurs cas ont été largement
+étudiés. Des travaux de recherche ont ainsi montré que des systèmes commerciaux
+de reconnaissance faciale commettaient beaucoup plus d'erreurs sur les femmes à
+la peau foncée que sur les hommes à la peau claire~\cite{buolamwini2018gender}.
+De même, un outil expérimental de recrutement développé par Amazon a été abandonné
+après que l'entreprise a constaté qu'il défavorisait les candidatures
+féminines~\cite{dastin2018amazon}. Dans ces exemples, l'IA ne « décide » pas
+d'être injuste : elle reproduit, et parfois amplifie, les déséquilibres présents
+dans ses données.
+
+Une \textbf{hallucination}, quant à elle, désigne une réponse produite par un
+modèle d'IA, en particulier un modèle de langage, qui semble cohérente et
+convaincante mais qui est fausse, inexacte ou totalement inventée~\cite{ji2023survey}.
+Le modèle peut citer un livre qui n'existe pas, attribuer une phrase à une
+personne qui ne l'a jamais prononcée ou donner une date erronée avec beaucoup
+d'assurance. Ce phénomène s'explique par le fonctionnement même de ces modèles :
+ils prédisent la suite de texte la plus probable, sans vérifier si elle est vraie.
+Les conséquences peuvent être sérieuses ; en 2023, aux États-Unis, des avocats ont
+été sanctionnés pour avoir présenté à un tribunal des références de jurisprudence
+inventées par un assistant conversationnel~\cite{mata2023avianca}.
+
+Biais et hallucinations posent donc une même question de fond : peut-on faire
+confiance aux résultats produits par une IA ? Ils touchent à l'équité, à la
+fiabilité de l'information, à la responsabilité des concepteurs et à la protection
+des utilisateurs. Comprendre leur origine est la première étape pour en limiter
+les effets.
+
+L'objectif de ce rapport est de présenter ces deux phénomènes de manière claire
+et structurée. Nous rappellerons d'abord les \textbf{fondements de l'intelligence
+artificielle} (chapitre~1). Nous étudierons ensuite les \textbf{origines, les types
+et des exemples de biais} (chapitre~2), puis leurs \textbf{définitions, causes et
+manifestations} (chapitre~3). Nous analyserons enfin leurs \textbf{conséquences,
+les moyens de prévention et les perspectives} (chapitre~4), avant de conclure par
+une \textbf{synthèse finale} (chapitre~5).
+
+À travers cette étude, nous chercherons à répondre à la problématique suivante :
+\textit{comment les biais et les hallucinations apparaissent-ils dans les systèmes
+d'intelligence artificielle, et comment peut-on en réduire les effets afin de
+construire une IA plus juste et plus fiable ?}
+\clearpage
+     % page 5 : Introduction générale
+
+% ---------- Les 5 parties (une par personne / par branche) ----------
+% PARTIE 1 -- branche : introduction-fondements-ia
+\chapter{Fondements de l'intelligence artificielle}
+
+Avant d'étudier les biais et les hallucinations, il est nécessaire de comprendre
+ce qu'est l'intelligence artificielle et comment fonctionnent les systèmes
+actuels. Ce chapitre présente une définition de l'IA, un bref historique, les
+principes de l'apprentissage automatique et des réseaux de neurones, puis le
+fonctionnement des grands modèles de langage.
+
+\section{Définition de l'intelligence artificielle}
+
+L'intelligence artificielle désigne l'ensemble des techniques qui permettent à
+une machine de réaliser des tâches qui demandent habituellement l'intelligence
+humaine : reconnaître une image, comprendre une phrase, traduire un texte,
+prendre une décision ou résoudre un problème.
+
+On distingue généralement deux approches :
+\begin{itemize}
+  \item l'\textbf{IA symbolique}, dans laquelle des experts écrivent eux-mêmes des
+        règles logiques (« si \dots{} alors \dots{} ») que la machine applique ;
+  \item l'\textbf{IA par apprentissage}, dans laquelle la machine découvre
+        elle-même les règles à partir d'un grand nombre d'exemples.
+\end{itemize}
+
+La quasi-totalité des systèmes actuels, comme la reconnaissance faciale, les
+assistants vocaux ou les assistants conversationnels, appartiennent à la seconde
+catégorie. C'est précisément parce qu'ils apprennent à partir de données qu'ils
+peuvent hériter de leurs défauts.
+
+\section{Bref historique}
+
+L'histoire de l'IA est marquée par des périodes d'enthousiasme et de déception :
+\begin{itemize}
+  \item \textbf{1950} : Alan Turing publie un article dans lequel il se demande si
+        une machine peut penser et propose un test, devenu célèbre sous le nom de
+        \emph{test de Turing}.
+  \item \textbf{1956} : la conférence de Dartmouth, aux États-Unis, donne naissance
+        à l'expression « intelligence artificielle ».
+  \item \textbf{Années 1970 et 1980} : les résultats sont inférieurs aux promesses ;
+        les financements diminuent. On parle des « hivers de l'IA ».
+  \item \textbf{2012} : un réseau de neurones profond remporte avec une large avance
+        le concours de reconnaissance d'images ImageNet. C'est le début de l'essor
+        de l'\emph{apprentissage profond}.
+  \item \textbf{2017} : des chercheurs de Google présentent l'architecture
+        \emph{Transformer}, à la base des modèles de langage modernes.
+  \item \textbf{2022} : le lancement de ChatGPT fait découvrir au grand public les
+        assistants conversationnels fondés sur de grands modèles de langage.
+\end{itemize}
+
+\section{L'apprentissage automatique}
+
+L'apprentissage automatique (\emph{machine learning}) est la branche de l'IA dans
+laquelle un programme améliore ses performances à partir de données, sans être
+explicitement programmé pour chaque cas. La figure~\ref{fig:ia-ml-dl} montre la
+relation entre IA, apprentissage automatique et apprentissage profond.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+  \draw[fill=bleuclair!15, draw=bleuenta, line width=1pt] (0,0) ellipse (6cm and 2.6cm);
+  \draw[fill=bleuclair!35, draw=bleuenta, line width=1pt] (1.2,-0.3) ellipse (4.2cm and 1.9cm);
+  \draw[fill=bleuenta!80, draw=bleuenta, line width=1pt] (2.4,-0.6) ellipse (2.4cm and 1.1cm);
+  \node[font=\bfseries, text=bleuenta] at (-4.1,0.4) {Intelligence};
+  \node[font=\bfseries, text=bleuenta] at (-4.1,-0.1) {artificielle};
+  \node[font=\bfseries, text=bleuenta] at (-1.2,0.5) {Apprentissage};
+  \node[font=\bfseries, text=bleuenta] at (-1.2,0.0) {automatique};
+  \node[font=\bfseries, text=white] at (2.4,-0.35) {Apprentissage};
+  \node[font=\bfseries, text=white] at (2.4,-0.85) {profond};
+\end{tikzpicture}
+\caption{L'apprentissage profond est une partie de l'apprentissage automatique,
+lui-même une partie de l'intelligence artificielle}
+\label{fig:ia-ml-dl}
+\end{figure}
+
+On distingue trois grands types d'apprentissage :
+\begin{itemize}
+  \item \textbf{l'apprentissage supervisé} : la machine reçoit des exemples déjà
+        étiquetés (par exemple des photos accompagnées du mot « chat » ou « chien »)
+        et apprend à prédire l'étiquette de nouveaux exemples ;
+  \item \textbf{l'apprentissage non supervisé} : les données ne sont pas étiquetées ;
+        la machine cherche elle-même des groupes ou des structures ;
+  \item \textbf{l'apprentissage par renforcement} : la machine apprend par essais
+        et erreurs, en recevant des récompenses ou des pénalités selon ses actions.
+\end{itemize}
+
+Dans tous les cas, le principe est le même : le modèle ajuste ses paramètres
+pour reproduire au mieux ce qu'il observe dans les données. Il ne comprend pas
+le monde comme un humain ; il apprend des \textbf{corrélations statistiques}.
+
+\section{Les réseaux de neurones et l'apprentissage profond}
+
+Un réseau de neurones artificiels est un modèle mathématique inspiré, de très
+loin, du cerveau. Il est composé de couches de « neurones » reliés entre eux :
+une couche d'entrée reçoit les données, des couches cachées les transforment et
+une couche de sortie donne le résultat. Chaque connexion possède un poids, et
+l'entraînement consiste à ajuster ces poids, souvent plusieurs millions ou
+milliards, afin de réduire les erreurs du modèle.
+
+On parle d'\textbf{apprentissage profond} (\emph{deep learning}) lorsque le réseau
+contient de nombreuses couches. Ces modèles sont très performants pour traiter
+des images, des sons et du texte, mais ils ont deux caractéristiques importantes
+pour notre sujet : ils ont besoin d'énormes quantités de données, et leur
+fonctionnement interne est difficile à expliquer. On les qualifie souvent de
+« boîtes noires ».
+
+\section{Les grands modèles de langage}
+
+Les grands modèles de langage (\emph{Large Language Models}, LLM), qui font
+fonctionner les assistants conversationnels, sont des réseaux de neurones
+entraînés sur d'immenses quantités de textes issus d'Internet, de livres et
+d'autres sources. Leur fonctionnement repose sur une tâche simple : \textbf{prédire
+le mot suivant} (plus précisément le fragment de mot suivant, appelé \emph{token})
+à partir des mots précédents.
+
+Leur construction se déroule généralement en deux temps :
+\begin{enumerate}
+  \item le \textbf{pré-entraînement}, au cours duquel le modèle apprend la langue
+        et une grande quantité de connaissances en lisant des milliards de phrases ;
+  \item l'\textbf{ajustement}, au cours duquel il est entraîné à suivre des
+        instructions et à répondre de façon utile, notamment grâce aux évaluations
+        de personnes humaines.
+\end{enumerate}
+
+Cette méthode explique à la fois leur force et leurs faiblesses. Ils produisent
+des textes fluides et pertinents, mais ils reproduisent les stéréotypes présents
+dans les textes qu'ils ont lus, et ils peuvent générer une réponse qui « sonne
+juste » sans qu'elle soit vraie : c'est l'origine des hallucinations.
+
+\section{Le rôle central des données}
+
+Qu'il s'agisse d'un classifieur d'images ou d'un modèle de langage, la qualité
+d'un système d'IA dépend directement de la qualité de ses données. On résume
+souvent cette idée par l'expression anglaise \emph{« garbage in, garbage out »} :
+des données incomplètes, déséquilibrées ou erronées produisent des résultats
+incomplets, déséquilibrés ou erronés. Cette dépendance aux données est le point
+de départ des biais et des hallucinations étudiés dans les chapitres suivants.
+
+% PARTIE 2 -- branche : origines-types-exemples-biais  (Malak Ouahiddyne)
+\chapter{Origines, types et exemples de biais}
+
+Un système d'intelligence artificielle n'est pas neutre par nature. Il apprend
+à partir de données produites par des humains, il est conçu par des équipes qui
+font des choix techniques, puis il est utilisé dans un contexte social précis.
+À chacune de ces étapes, des déséquilibres peuvent s'introduire et se traduire
+par des résultats injustes ou erronés. Ce chapitre présente d'abord les origines
+de ces biais, puis leurs principaux types, avant d'illustrer le propos par des
+exemples réels de biais et d'hallucinations.
+
+\section{Origines des biais}
+
+Les biais d'un système d'IA peuvent apparaître tout au long de son cycle de vie,
+de la collecte des données jusqu'à son utilisation. La figure~\ref{fig:cycle}
+résume les quatre grandes étapes où ils peuvent naître.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[
+    etape/.style={rectangle, rounded corners=5pt, draw=bleuenta, line width=1pt,
+                  fill=bleuclair!20, minimum width=2.9cm, minimum height=1.2cm,
+                  align=center, font=\small\bfseries},
+    fleche/.style={->, >=stealth, line width=1.2pt, bleuenta}]
+  \node[etape] (d) at (0,0)    {Données\\d'entraînement};
+  \node[etape] (c) at (3.7,0)  {Conception\\du modèle};
+  \node[etape] (e) at (7.4,0)  {Entraînement};
+  \node[etape] (u) at (11.1,0) {Utilisation\\et décisions};
+  \draw[fleche] (d) -- (c);
+  \draw[fleche] (c) -- (e);
+  \draw[fleche] (e) -- (u);
+  \draw[fleche, dashed] (u.south) -- ++(0,-0.7) -| node[pos=0.25, below, font=\footnotesize\itshape, text=black]
+       {boucle de rétroaction : les décisions produisent de nouvelles données} (d.south);
+\end{tikzpicture}
+\caption{Les étapes du cycle de vie d'un système d'IA où des biais peuvent apparaître}
+\label{fig:cycle}
+\end{figure}
+
+\subsection{Les données d'entraînement}
+Les données sont la première et la plus fréquente source de biais. Un modèle
+d'apprentissage automatique apprend les régularités présentes dans ses exemples :
+si ces exemples sont incomplets ou déséquilibrés, le modèle le sera aussi. C'est
+le cas lorsqu'un groupe de personnes est \textbf{sous-représenté} (peu d'images de
+visages à la peau foncée, peu de textes dans certaines langues), ou lorsque les
+données \textbf{reflètent des inégalités passées} (des décisions d'embauche ou de
+crédit qui favorisaient déjà un groupe). Le modèle ne fait alors que reproduire
+le passé, et peut même l'amplifier.
+
+\subsection{Les choix de conception}
+Les concepteurs prennent de nombreuses décisions : quelles variables utiliser,
+quel objectif optimiser, comment étiqueter les données. Un choix qui paraît
+raisonnable peut introduire un biais. Par exemple, utiliser une variable comme
+le code postal peut indirectement réintroduire l'origine sociale ou ethnique,
+même si cette information a été retirée. De même, mesurer un besoin réel à
+travers un indicateur approximatif (une \textbf{variable de substitution})
+peut fausser complètement les résultats, comme le montre l'exemple médical
+présenté plus loin.
+
+\subsection{L'entraînement du modèle}
+Pendant l'entraînement, le modèle cherche à réduire son erreur \emph{moyenne}
+sur l'ensemble des données. Il peut donc être très performant pour le groupe
+majoritaire et beaucoup moins pour les groupes minoritaires, sans que la
+performance globale ne le révèle. Un taux de réussite de 95\,\% peut cacher
+un taux d'erreur très élevé pour une partie de la population.
+
+\subsection{L'utilisation et la boucle de rétroaction}
+Enfin, un biais peut naître ou se renforcer après le déploiement. Un système
+utilisé dans un contexte différent de celui pour lequel il a été conçu peut
+donner de mauvais résultats. De plus, les décisions prises par l'IA produisent
+de nouvelles données qui servent ensuite à la réentraîner : c'est la
+\textbf{boucle de rétroaction}. Si un système envoie davantage de contrôles dans
+un quartier, il y détectera davantage d'infractions, ce qui « confirmera » son
+choix initial.
+
+\section{Types de biais}
+
+Les chercheurs distinguent plusieurs types de biais selon leur origine. Le
+tableau~\ref{tab:types} présente les plus importants.
+
+\begin{table}[h]
+\centering
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|p{3.6cm}|p{10.6cm}|}
+\hline
+\textbf{Type de biais} & \textbf{Description} \\
+\hline
+Biais de représentation & Certains groupes sont absents ou trop peu présents
+dans les données d'entraînement. \\
+\hline
+Biais historique & Les données reflètent des inégalités ou des discriminations
+qui existaient dans la société. \\
+\hline
+Biais de mesure & La variable utilisée mesure mal ce que l'on veut réellement
+prédire (variable de substitution). \\
+\hline
+Biais algorithmique & Le modèle ou son objectif d'optimisation favorise le groupe
+majoritaire. \\
+\hline
+Biais de confirmation & Les concepteurs retiennent les résultats qui confirment
+leurs idées préalables. \\
+\hline
+Biais d'automatisation & Les utilisateurs font trop confiance à la machine et
+ne vérifient plus ses résultats. \\
+\hline
+\end{tabular}
+\caption{Principaux types de biais en intelligence artificielle}
+\label{tab:types}
+\end{table}
+
+Ces biais se combinent souvent. Un biais historique dans les données peut ainsi
+être renforcé par un biais algorithmique pendant l'entraînement, puis rendu plus
+dangereux par le biais d'automatisation des utilisateurs, qui appliquent les
+décisions sans les remettre en question.
+
+Les \textbf{hallucinations} relèvent d'un mécanisme proche mais distinct. Un
+modèle de langage génère le texte le plus probable compte tenu de ce qu'il a
+appris, sans vérifier si l'information est vraie. On distingue généralement les
+hallucinations \textbf{intrinsèques}, qui contredisent la source fournie au
+modèle, et les hallucinations \textbf{extrinsèques}, qui ajoutent des informations
+impossibles à vérifier ou inventées~\cite{ji2023survey}.
+
+\section{Exemples concrets de biais}
+
+\subsection{La reconnaissance faciale}
+L'étude \emph{Gender Shades} a évalué trois systèmes commerciaux de classification
+du genre à partir de photos de visages. Le taux d'erreur était inférieur à 1\,\%
+pour les hommes à la peau claire, mais atteignait près de 35\,\% pour les femmes
+à la peau foncée~\cite{buolamwini2018gender}. La cause principale : des bases
+d'images d'entraînement composées en majorité de visages d'hommes à la peau claire.
+C'est un exemple typique de \textbf{biais de représentation}.
+
+\subsection{Le recrutement automatisé}
+Amazon a développé un outil expérimental chargé de noter les CV des candidats.
+Entraîné sur les candidatures reçues pendant une dizaine d'années, majoritairement
+masculines dans le secteur technique, le système a appris à pénaliser les CV
+contenant des termes associés aux femmes. L'entreprise a fini par abandonner le
+projet~\cite{dastin2018amazon}. Il s'agit ici d'un \textbf{biais historique}.
+
+\subsection{La justice pénale}
+Aux États-Unis, le logiciel COMPAS est utilisé pour estimer le risque de récidive
+de personnes poursuivies en justice. Une enquête du média ProPublica a montré que
+les prévenus noirs qui n'avaient pas récidivé étaient presque deux fois plus
+souvent classés « à haut risque » que les prévenus blancs dans la même
+situation~\cite{angwin2016machine}. Une erreur de ce type peut influencer des
+décisions de liberté ou de détention.
+
+\subsection{La santé}
+Un algorithme largement utilisé dans les hôpitaux américains servait à repérer
+les patients ayant besoin d'un suivi médical renforcé. Il utilisait les
+\emph{dépenses de santé passées} comme indicateur des besoins. Or, à état de santé
+égal, moins d'argent avait été dépensé pour les patients noirs, notamment à cause
+d'un accès inégal aux soins. Résultat : l'algorithme sous-estimait leurs
+besoins~\cite{obermeyer2019dissecting}. C'est un exemple clair de \textbf{biais de mesure}.
+
+\subsection{Le langage}
+Les représentations de mots apprises à partir de grands corpus de textes reproduisent
+les stéréotypes présents dans ces textes. Des chercheurs ont montré qu'un tel modèle
+associait par exemple « homme » à « programmeur » et « femme » à « femme au
+foyer »~\cite{bolukbasi2016man}. Ces associations se retrouvent ensuite dans les
+applications qui utilisent ces modèles, comme la traduction ou la recherche.
+
+\section{Exemples d'hallucinations}
+
+\subsection{De fausses jurisprudences devant un tribunal}
+En 2023, dans l'affaire \emph{Mata v. Avianca} à New York, des avocats ont déposé
+un mémoire citant plusieurs décisions de justice qui n'existaient pas : elles
+avaient été inventées par un assistant conversationnel. Le tribunal les a
+sanctionnés pour ne pas avoir vérifié leurs sources~\cite{mata2023avianca}.
+
+\subsection{Un chatbot qui invente une règle}
+Au Canada, le chatbot du site d'Air Canada a indiqué à un client qu'il pouvait
+demander après coup un tarif réduit pour un voyage lié à un décès dans sa famille,
+ce qui ne correspondait pas à la politique réelle de la compagnie. Le tribunal
+saisi a jugé la compagnie responsable des informations données par son chatbot et
+l'a condamnée à indemniser le client~\cite{moffatt2024aircanada}.
+
+\subsection{Des références inventées}
+Un phénomène très fréquent est l'invention de sources : un modèle de langage peut
+produire une bibliographie avec des titres d'articles, des auteurs et des années
+parfaitement vraisemblables, mais qui n'existent pas. Pour un étudiant ou un
+chercheur, c'est un risque important : chaque référence fournie par une IA doit
+être vérifiée.
+
+\section{Bilan du chapitre}
+
+Les biais ne viennent pas d'une volonté de discriminer, mais de données
+déséquilibrées, de choix de conception et de l'usage qui est fait des systèmes.
+Ils touchent des domaines sensibles comme l'emploi, la justice, la santé et
+l'information. Les hallucinations, de leur côté, montrent qu'un texte bien écrit
+et convaincant n'est pas forcément vrai. Dans les deux cas, la vigilance humaine
+reste indispensable. Le chapitre suivant précise les définitions, les causes et
+les manifestations de ces phénomènes.
+
+% PARTIE 3 -- branche : definitions-causes-manifestations
+\chapter{Définitions, causes et manifestations}
+
+Le chapitre précédent a montré, à travers des exemples, que les biais et les
+hallucinations sont des problèmes bien réels. Ce chapitre en donne des définitions
+plus précises, explique leurs causes techniques et décrit les différentes formes
+sous lesquelles ils se manifestent.
+
+\section{Définitions}
+
+\subsection{Le biais}
+Le mot « biais » a deux sens qu'il est utile de distinguer :
+\begin{itemize}
+  \item au sens \textbf{statistique}, un biais est un écart systématique entre la
+        valeur estimée par un modèle et la valeur réelle ;
+  \item au sens \textbf{social et éthique}, un biais est un traitement injuste ou
+        inégal de certaines personnes ou de certains groupes, notamment en fonction
+        du sexe, de l'origine, de l'âge, de la religion ou du handicap.
+\end{itemize}
+
+En intelligence artificielle, on parle de \textbf{biais algorithmique} lorsqu'un
+système produit de façon répétée des résultats qui désavantagent un groupe par
+rapport à un autre. Pour mesurer ce phénomène, les chercheurs utilisent des
+critères d'\textbf{équité}. Par exemple, la \emph{parité démographique} exige que
+chaque groupe reçoive une décision favorable dans les mêmes proportions, et
+l'\emph{égalité des chances} exige que le taux d'erreur soit le même pour tous les
+groupes. Ces critères ne peuvent généralement pas être satisfaits tous en même
+temps : choisir un critère est donc aussi un choix éthique.
+
+\subsection{L'hallucination}
+Une hallucination est une réponse générée par un modèle d'IA qui est présentée
+comme vraie, qui paraît cohérente, mais qui est fausse, non fondée ou inventée.
+Le terme est surtout utilisé pour les modèles de langage, mais il existe aussi
+des hallucinations dans la génération d'images (par exemple une main avec six
+doigts) ou dans la transcription audio.
+
+\subsection{Comparaison}
+Le tableau~\ref{tab:comparaison} résume les principales différences entre ces
+deux phénomènes.
+
+\begin{table}[h]
+\centering
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|p{3.2cm}|p{5.4cm}|p{5.4cm}|}
+\hline
+ & \textbf{Biais} & \textbf{Hallucination} \\
+\hline
+\textbf{Nature} & Erreur systématique et répétée & Erreur ponctuelle, souvent imprévisible \\
+\hline
+\textbf{Qui est touché ?} & Surtout certains groupes de personnes & Tout utilisateur qui fait confiance à la réponse \\
+\hline
+\textbf{Systèmes concernés} & Tous les systèmes d'apprentissage & Surtout les modèles génératifs \\
+\hline
+\textbf{Cause principale} & Données déséquilibrées et choix de conception & Prédiction du plus probable sans vérification \\
+\hline
+\textbf{Risque principal} & Discrimination, injustice & Désinformation, mauvaises décisions \\
+\hline
+\end{tabular}
+\caption{Comparaison entre biais et hallucination}
+\label{tab:comparaison}
+\end{table}
+
+\section{Causes des biais}
+
+Les causes des biais sont nombreuses et souvent combinées :
+\begin{enumerate}
+  \item \textbf{Des données non représentatives.} Si les données d'entraînement
+        contiennent surtout des exemples d'un même groupe, le modèle sera moins
+        précis pour les autres.
+  \item \textbf{Des étiquettes subjectives.} Les données sont souvent annotées par
+        des humains, qui peuvent introduire leurs propres préjugés, par exemple en
+        jugeant un texte « agressif » selon le dialecte utilisé.
+  \item \textbf{Des variables de substitution.} Une variable apparemment neutre,
+        comme le code postal ou les dépenses passées, peut être fortement liée à
+        une caractéristique sensible.
+  \item \textbf{Un objectif mal choisi.} Optimiser uniquement la précision moyenne
+        favorise le groupe majoritaire.
+  \item \textbf{Un manque d'évaluation.} Si l'on ne mesure pas les performances
+        séparément pour chaque groupe, les inégalités restent invisibles.
+  \item \textbf{Des équipes peu diverses.} Une équipe de conception homogène risque
+        de ne pas penser aux situations qu'elle ne vit pas elle-même.
+\end{enumerate}
+
+\section{Causes des hallucinations}
+
+Les hallucinations s'expliquent principalement par le fonctionnement des modèles
+de langage :
+\begin{enumerate}
+  \item \textbf{Le modèle prédit, il ne vérifie pas.} Il génère la suite de mots la
+        plus probable ; une phrase fausse mais plausible peut donc être choisie.
+  \item \textbf{Des connaissances incomplètes ou figées.} Le modèle ne connaît que
+        ce qu'il a lu pendant son entraînement, jusqu'à une certaine date. Sur un
+        sujet rare ou récent, il « comble les trous ».
+  \item \textbf{Des données d'entraînement erronées.} Internet contient des erreurs,
+        des rumeurs et des contradictions que le modèle peut reproduire.
+  \item \textbf{L'incitation à toujours répondre.} Les modèles sont entraînés à
+        donner des réponses utiles ; ils ont souvent tendance à proposer une
+        réponse plutôt qu'à reconnaître qu'ils ne savent pas.
+  \item \textbf{Des questions ambiguës ou trompeuses.} Une question qui contient
+        une fausse prémisse (« Pourquoi Einstein a-t-il reçu deux prix Nobel ? »)
+        peut amener le modèle à inventer une explication.
+\end{enumerate}
+
+\section{Manifestations}
+
+\subsection{Manifestations des biais}
+Les biais se manifestent de plusieurs façons :
+\begin{itemize}
+  \item des \textbf{performances inégales} selon les groupes, comme en
+        reconnaissance faciale ou vocale, où certains accents sont moins bien
+        reconnus ;
+  \item des \textbf{décisions défavorables} pour certains groupes, en matière
+        d'embauche, de crédit, d'assurance ou de justice ;
+  \item des \textbf{stéréotypes} dans les contenus générés, par exemple lorsqu'un
+        générateur d'images représente presque toujours un « médecin » comme un
+        homme et une « infirmière » comme une femme ;
+  \item une \textbf{invisibilisation} de certaines langues ou cultures, moins
+        présentes dans les données, comme l'amazighe ou la darija par rapport à
+        l'anglais.
+\end{itemize}
+
+\subsection{Manifestations des hallucinations}
+Les hallucinations prennent elles aussi plusieurs formes :
+\begin{itemize}
+  \item des \textbf{faits inexacts} : dates, chiffres, lieux ou noms erronés ;
+  \item des \textbf{sources inventées} : articles, livres, lois ou décisions de
+        justice qui n'existent pas ;
+  \item des \textbf{citations attribuées à tort} à des personnes réelles ;
+  \item du \textbf{code informatique} qui utilise des fonctions ou des
+        bibliothèques inexistantes ;
+  \item des \textbf{raisonnements erronés} présentés avec assurance, notamment en
+        calcul ou en logique.
+\end{itemize}
+
+Un point commun rend ces erreurs dangereuses : elles sont présentées avec le même
+ton assuré que les réponses correctes. L'utilisateur ne peut donc pas les repérer
+sans vérification. Le chapitre suivant examine les conséquences de ces erreurs
+et les moyens de les limiter.
+
+% PARTIE 4 -- branche : consequences-prevention-perspectives
+\chapter{Conséquences, prévention et perspectives}
+
+Les biais et les hallucinations ne sont pas de simples défauts techniques : ils
+ont des effets concrets sur les personnes, les entreprises et la société. Ce
+chapitre présente ces conséquences, les solutions qui permettent de les réduire,
+le cadre réglementaire qui se met en place et les perspectives d'avenir.
+
+\section{Conséquences}
+
+\subsection{Pour les individus}
+Une personne peut voir sa candidature rejetée, son crédit refusé ou son besoin de
+soins sous-estimé à cause d'un système biaisé, souvent sans le savoir et sans
+pouvoir contester la décision. Une hallucination peut conduire un utilisateur à
+prendre une mauvaise décision médicale, juridique ou financière à partir d'une
+information fausse.
+
+\subsection{Pour la société}
+À grande échelle, les biais peuvent \textbf{renforcer les inégalités existantes} :
+un système utilisé par des millions de personnes reproduit la même erreur des
+millions de fois. Les hallucinations, elles, contribuent à la
+\textbf{désinformation}, car des contenus faux mais crédibles peuvent être
+partagés rapidement sur les réseaux sociaux.
+
+\subsection{Pour les entreprises et les institutions}
+Les organisations qui utilisent une IA défaillante s'exposent à des risques
+\textbf{juridiques} (sanctions, condamnations, comme dans les affaires
+\emph{Mata v. Avianca} et Air Canada), \textbf{financiers} (projets abandonnés,
+indemnisations) et de \textbf{réputation}.
+
+\subsection{Pour la confiance dans l'IA}
+Enfin, chaque erreur médiatisée affaiblit la confiance du public envers l'IA. Or
+cette confiance est nécessaire pour que l'IA soit adoptée dans des domaines où
+elle peut être utile, comme la santé ou l'éducation.
+
+\section{Prévention des biais}
+
+Il n'existe pas de solution unique, mais plusieurs bonnes pratiques permettent de
+réduire fortement les biais :
+\begin{itemize}
+  \item \textbf{Améliorer les données} : collecter des données plus diverses et
+        représentatives, rééquilibrer les groupes sous-représentés, vérifier la
+        qualité des annotations.
+  \item \textbf{Documenter} : décrire la provenance, la composition et les limites
+        des jeux de données~\cite{gebru2021datasheets} et des
+        modèles~\cite{mitchell2019modelcards}, afin que les utilisateurs sachent
+        dans quels cas un système est fiable.
+  \item \textbf{Auditer} : mesurer les performances séparément pour chaque groupe,
+        avant et après la mise en service, à l'aide de critères d'équité.
+  \item \textbf{Diversifier les équipes} : des équipes variées repèrent plus
+        facilement les situations à risque.
+  \item \textbf{Garder un humain dans la boucle} : pour les décisions importantes,
+        l'IA doit aider la décision humaine, pas la remplacer.
+  \item \textbf{Permettre la contestation} : toute personne concernée par une
+        décision automatisée doit pouvoir demander une explication et un recours.
+\end{itemize}
+
+\section{Prévention des hallucinations}
+
+Plusieurs méthodes permettent de limiter les hallucinations :
+\begin{itemize}
+  \item \textbf{La génération augmentée par recherche (RAG)} : avant de répondre,
+        le modèle recherche des documents fiables et s'appuie sur eux, ce qui
+        réduit les inventions et permet de citer les sources~\cite{lewis2020rag}.
+  \item \textbf{La citation des sources} : un système qui indique d'où vient chaque
+        information permet à l'utilisateur de vérifier.
+  \item \textbf{Apprendre au modèle à reconnaître ses limites} : un bon modèle doit
+        pouvoir répondre « je ne sais pas » plutôt que d'inventer.
+  \item \textbf{La vérification humaine} : dans les domaines sensibles (santé,
+        droit, finance), toute réponse d'une IA doit être contrôlée par un
+        professionnel.
+  \item \textbf{L'éducation des utilisateurs} : apprendre à formuler des questions
+        précises et à vérifier systématiquement les faits, les chiffres et les
+        références.
+\end{itemize}
+
+\section{Le cadre réglementaire et éthique}
+
+Face à ces risques, les États et les organisations internationales mettent en
+place des règles :
+\begin{itemize}
+  \item en 2021, l'\textbf{UNESCO} a adopté une recommandation sur l'éthique de
+        l'intelligence artificielle, qui insiste sur l'équité, la transparence et
+        la non-discrimination~\cite{unesco2021ethique} ;
+  \item en 2024, l'\textbf{Union européenne} a adopté le règlement sur
+        l'intelligence artificielle (\emph{AI Act}), qui classe les systèmes selon
+        leur niveau de risque et impose des obligations renforcées pour les
+        systèmes à haut risque, comme ceux utilisés pour le recrutement ou
+        l'accès aux services essentiels~\cite{ue2024aiact} ;
+  \item au \textbf{Maroc}, la loi 09-08 relative à la protection des personnes
+        physiques à l'égard du traitement des données à caractère personnel,
+        dont l'application est contrôlée par la CNDP, encadre déjà l'usage des
+        données personnelles qui servent à entraîner et à utiliser les systèmes
+        d'IA~\cite{maroc2009loi0908}.
+\end{itemize}
+
+\section{Perspectives}
+
+Plusieurs pistes laissent penser que ces problèmes peuvent être réduits, même
+s'ils ne disparaîtront probablement jamais complètement :
+\begin{itemize}
+  \item le développement de l'\textbf{IA explicable}, qui cherche à rendre
+        compréhensibles les raisons d'une décision ;
+  \item l'amélioration des \textbf{méthodes d'évaluation}, qui mesurent non
+        seulement la performance moyenne mais aussi l'équité et la fiabilité ;
+  \item des modèles mieux reliés à des \textbf{sources vérifiées} et capables
+        d'exprimer leur niveau de certitude ;
+  \item la création de \textbf{données plus représentatives}, y compris pour les
+        langues et les cultures peu présentes sur Internet, comme l'arabe
+        dialectal et l'amazighe ;
+  \item la \textbf{formation} des citoyens, des étudiants et des professionnels à
+        un usage critique de l'IA.
+\end{itemize}
+
+L'objectif n'est pas d'obtenir une IA parfaite, mais une \textbf{IA de confiance} :
+une IA dont les limites sont connues, dont les décisions peuvent être expliquées
+et contestées, et qui reste sous le contrôle de l'humain.
+
+% PARTIE 5 -- branche : synthese-references
+\chapter{Synthèse finale}
+
+\section{Synthèse}
+
+Ce rapport a montré que les biais et les hallucinations sont deux limites
+majeures de l'intelligence artificielle actuelle. Le tableau~\ref{tab:synthese}
+rassemble les principaux enseignements de chaque chapitre.
+
+\begin{table}[h]
+\centering
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|p{3.6cm}|p{10.6cm}|}
+\hline
+\textbf{Chapitre} & \textbf{À retenir} \\
+\hline
+1. Fondements de l'IA & Les systèmes actuels apprennent des corrélations à partir
+de données ; leur qualité dépend directement de celle des données. \\
+\hline
+2. Origines, types et exemples & Les biais naissent des données, de la conception,
+de l'entraînement et de l'usage ; ils touchent l'emploi, la justice, la santé et
+le langage. \\
+\hline
+3. Définitions, causes et manifestations & Le biais est une erreur systématique
+qui désavantage certains groupes ; l'hallucination est une réponse plausible mais
+fausse. \\
+\hline
+4. Conséquences et prévention & Ces erreurs ont des effets humains, sociaux,
+juridiques et financiers ; données de qualité, audits, sources vérifiées et
+contrôle humain permettent de les réduire. \\
+\hline
+\end{tabular}
+\caption{Synthèse des principaux enseignements du rapport}
+\label{tab:synthese}
+\end{table}
+
+\section*{Conclusion générale}
+\addcontentsline{toc}{section}{Conclusion générale}
+
+L'intelligence artificielle est devenue un outil puissant, présent dans de
+nombreux aspects de notre vie. Cependant, ce travail a montré qu'elle n'est ni
+neutre ni infaillible. Les \textbf{biais} apparaissent parce que les systèmes
+apprennent à partir de données qui reflètent les déséquilibres et les inégalités
+du monde réel, et parce que leurs concepteurs font des choix qui ne sont jamais
+totalement neutres. Les \textbf{hallucinations}, quant à elles, découlent du
+fonctionnement même des modèles de langage, qui produisent la réponse la plus
+probable sans vérifier qu'elle est vraie.
+
+Pour répondre à notre problématique, nous pouvons retenir que ces deux phénomènes
+peuvent être fortement réduits, sans être totalement éliminés, grâce à une
+combinaison de solutions : des données plus représentatives et mieux documentées,
+des audits réguliers, des modèles reliés à des sources fiables, un cadre juridique
+adapté et, surtout, un contrôle humain et un esprit critique de la part des
+utilisateurs.
+
+Au-delà de son sujet, ce projet nous a également permis de découvrir des outils
+professionnels de travail collaboratif comme Git, GitHub et \LaTeX{}, en répartissant
+la rédaction entre plusieurs branches avant de les fusionner.
+
+En perspective, une question reste ouverte : à mesure que l'IA prend une place
+plus importante dans les décisions qui nous concernent, comment garantir qu'elle
+reste au service de tous, de manière juste et transparente ? La réponse ne sera
+pas seulement technique ; elle sera aussi éthique, juridique et éducative.
+
+
+% ---------- Références communes (fichier references.bib) ----------
+\cleardoublepage
+\phantomsection
+\addcontentsline{toc}{chapter}{Références}
+\begin{thebibliography}{10}
+
+\bibitem{angwin2016machine}
+Julia Angwin, Jeff Larson, Surya Mattu, and Lauren Kirchner.
+\newblock Machine bias.
+\newblock ProPublica, May 2016.
+
+\bibitem{bolukbasi2016man}
+Tolga Bolukbasi, Kai-Wei Chang, James Zou, Venkatesh Saligrama, and Adam Kalai.
+\newblock Man is to computer programmer as woman is to homemaker? debiasing
+  word embeddings.
+\newblock In {\em Advances in Neural Information Processing Systems 29 (NeurIPS
+  2016)}, 2016.
+
+\bibitem{buolamwini2018gender}
+Joy Buolamwini and Timnit Gebru.
+\newblock Gender shades: Intersectional accuracy disparities in commercial
+  gender classification.
+\newblock In {\em Proceedings of the 1st Conference on Fairness, Accountability
+  and Transparency}, volume~81 of {\em Proceedings of Machine Learning
+  Research}, pages 77--91, 2018.
+
+\bibitem{moffatt2024aircanada}
+{Civil Resolution Tribunal of British Columbia}.
+\newblock Moffatt v. air canada, 2024 bccrt 149, February 2024.
+
+\bibitem{dastin2018amazon}
+Jeffrey Dastin.
+\newblock Amazon scraps secret {AI} recruiting tool that showed bias against
+  women.
+\newblock Reuters, October 2018.
+
+\bibitem{gebru2021datasheets}
+Timnit Gebru, Jamie Morgenstern, Briana Vecchione, Jennifer~Wortman Vaughan,
+  Hanna Wallach, Hal Daum{\'e}~III, and Kate Crawford.
+\newblock Datasheets for datasets.
+\newblock {\em Communications of the ACM}, 64(12):86--92, 2021.
+
+\bibitem{ji2023survey}
+Ziwei Ji, Nayeon Lee, Rita Frieske, Tiezheng Yu, Dan Su, Yan Xu, Etsuko Ishii,
+  Ye~Jin Bang, Andrea Madotto, and Pascale Fung.
+\newblock Survey of hallucination in natural language generation.
+\newblock {\em ACM Computing Surveys}, 55(12):1--38, 2023.
+
+\bibitem{lewis2020rag}
+Patrick Lewis, Ethan Perez, Aleksandra Piktus, Fabio Petroni, Vladimir
+  Karpukhin, Naman Goyal, Heinrich K{\"u}ttler, Mike Lewis, Wen-tau Yih, Tim
+  Rockt{\"a}schel, Sebastian Riedel, and Douwe Kiela.
+\newblock Retrieval-augmented generation for knowledge-intensive {NLP} tasks.
+\newblock In {\em Advances in Neural Information Processing Systems 33 (NeurIPS
+  2020)}, 2020.
+
+\bibitem{mitchell2019modelcards}
+Margaret Mitchell, Simone Wu, Andrew Zaldivar, Parker Barnes, Lucy Vasserman,
+  Ben Hutchinson, Elena Spitzer, Inioluwa~Deborah Raji, and Timnit Gebru.
+\newblock Model cards for model reporting.
+\newblock In {\em Proceedings of the Conference on Fairness, Accountability,
+  and Transparency (FAT* '19)}, pages 220--229, 2019.
+
+\bibitem{obermeyer2019dissecting}
+Ziad Obermeyer, Brian Powers, Christine Vogeli, and Sendhil Mullainathan.
+\newblock Dissecting racial bias in an algorithm used to manage the health of
+  populations.
+\newblock {\em Science}, 366(6464):447--453, 2019.
+
+\bibitem{ue2024aiact}
+{Parlement européen et Conseil de l'Union européenne}.
+\newblock Règlement (ue) 2024/1689 établissant des règles harmonisées
+  concernant l'intelligence artificielle.
+\newblock Journal officiel de l'Union européenne, 2024.
+
+\bibitem{maroc2009loi0908}
+{Royaume du Maroc}.
+\newblock Loi n\textsuperscript{o} 09-08 relative à la protection des
+  personnes physiques à l'égard du traitement des données à caractère
+  personnel, 2009.
+
+\bibitem{unesco2021ethique}
+{UNESCO}.
+\newblock Recommandation sur l'éthique de l'intelligence artificielle, 2021.
+
+\bibitem{mata2023avianca}
+{United States District Court, Southern District of New York}.
+\newblock Mata v. avianca, inc., no. 22-cv-1461 (pkc), opinion and order on
+  sanctions, June 2023.
+
+\end{thebibliography}
+
+
+\end{document}

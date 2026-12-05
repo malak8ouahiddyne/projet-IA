@@ -23,6 +23,7 @@
 \vspace{0.6cm}
 
 % ---------- Illustration IA (dessinée en LaTeX avec TikZ) ----------
+\IfFileExists{images/illustration-ia.png}{\includegraphics[width=0.95\textwidth]{illustration-ia.png}}{%
 \begin{tikzpicture}[
     neurone/.style={circle, fill=bleuclair, draw=bleuenta, line width=0.8pt, minimum size=4.5mm, inner sep=0pt},
     lien/.style={bleuenta!45, line width=0.5pt},
@@ -69,7 +70,7 @@
     \foreach \dx in {1.25,1.45,1.65} \fill[bleuclair] (\dx,{\yr+0.12}) circle (2.5pt);
     \fill[orange!80!red] (-1.45,{\yl+0.12}) circle (2.5pt);
   \end{scope}
-\end{tikzpicture}
+\end{tikzpicture}}
 
 \vfill
 
